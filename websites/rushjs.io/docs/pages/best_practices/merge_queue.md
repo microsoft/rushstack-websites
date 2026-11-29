@@ -143,6 +143,8 @@ It's recommended to use a merge queue in your monorepo. Here's some possible opt
   that can be used with or without GitHub Actions
 - [Mergify](https://mergify.com/) provides an add-on service for GitHub with advanced optimizations.
   See [Integrations: Using Mergify with Rush](../integrations/mergify.md) for setup details.
+- [MergeRamp](https://www.mergeramp.com/) provides a merge queue for GitHub as a GitHub App,
+  including for private repositories on the GitHub Team plan
 - GitLab includes a built-in [merge trains](https://docs.gitlab.com/ee/ci/pipelines/merge_trains.html) feature
 
 _If your organization is using a merge queue with Rush that isn't listed above, please add it._
