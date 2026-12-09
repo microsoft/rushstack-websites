@@ -40,5 +40,7 @@ navigation leave the existing documentation unchanged.
 
 Generated pages use Docusaurus's CommonMark format so TypeScript braces are not interpreted as
 JavaScript expressions. Keep the generated front matter and do not convert HTML comments to JSX.
+The existing checked-in pages are rendered with legacy separator compatibility until the automated
+update regenerates them; the compatibility path does not rewrite files on disk.
 
 Check in the resulting `docs/pages` and `data/api_nav.json` changes and include them in your PR.
