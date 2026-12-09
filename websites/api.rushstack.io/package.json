@@ -11,7 +11,7 @@
   "scripts": {
     "docusaurus": "node --max-old-space-size=8192 ./node_modules/@docusaurus/core/bin/docusaurus.mjs",
     "start": "node --max-old-space-size=8192 ./node_modules/@docusaurus/core/bin/docusaurus.mjs start",
-    "build": "node --max-old-space-size=8192 ./node_modules/@docusaurus/core/bin/docusaurus.mjs build",
+    "build": "node --test scripts/test/update-api-docs.test.js && node --max-old-space-size=8192 ./node_modules/@docusaurus/core/bin/docusaurus.mjs build",
     "swizzle": "node --max-old-space-size=8192 ./node_modules/@docusaurus/core/bin/docusaurus.mjs swizzle",
     "deploy": "node --max-old-space-size=8192 ./node_modules/@docusaurus/core/bin/docusaurus.mjs deploy",
     "clear": "docusaurus clear",
@@ -51,10 +51,9 @@
     "algoliasearch": "~5.50.1",
     "api-documenter-docusaurus-plugin": "workspace:*",
     "rehype-headerless-table-plugin": "workspace:*",
-    "remark-canonical-link-plugin": "workspace:*",
     "remark-cross-site-link-plugin": "workspace:*",
     "site-config": "workspace:*",
     "typescript": "~5.8.2",
-    "search-insights": "~2.17.3"
+    "search-insights": "^2.17.0"
   }
 }
