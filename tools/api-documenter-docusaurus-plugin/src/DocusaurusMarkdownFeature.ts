@@ -37,21 +37,12 @@ export class DocusaurusMarkdownFeature extends MarkdownDocumenterFeature {
       `custom_edit_url: null`,
       `pagination_prev: null`,
       `pagination_next: null`,
+      `mdx:`,
+      `  format: md`,
       `---`,
       ''
     ].join('\n');
     eventArgs.pageContent = header + eventArgs.pageContent;
-
-    // API Documenter generates "<!-- -->" comments to prevent emitted Markdown from
-    // being misinterpreted in certain contexts that are handed ambiguously by different
-    // Markdown engines.  See these test cases for some examples:
-    //
-    // https://github.com/microsoft/rushstack/blob/484a7be546784783f5a7b4d387cbb48b0cebde27/apps/api-documenter/src/markdown/test/__snapshots__/CustomMarkdownEmitter.test.ts.snap#L25
-    // https://github.com/microsoft/rushstack/blob/484a7be546784783f5a7b4d387cbb48b0cebde27/apps/api-documenter/src/markdown/MarkdownEmitter.ts#L248
-    //
-    // HTML comments don't work with Docusaurus, because it uses MDX instead of Markdown.
-    // However empty React fragments have an equivalent effect:
-    eventArgs.pageContent = eventArgs.pageContent.replace(/<!-- -->/g, '<></>');
 
     this._apiItemsWithPages.add(eventArgs.apiItem);
   }
@@ -72,7 +63,7 @@ export class DocusaurusMarkdownFeature extends MarkdownDocumenterFeature {
     this._buildNavigation(navigationFile.items!, this.context.apiModel);
 
     const navFilePath: string = path.join(this.context.outputFolder, '..', 'api_nav.json');
-    const navFileContent: string = JSON.stringify(navigationFile, undefined, 2);
+    const navFileContent: string = JSON.stringify(navigationFile, undefined, 2) + '\n';
 
     FileSystem.writeFile(navFilePath, navFileContent, {
       ensureFolderExists: true
