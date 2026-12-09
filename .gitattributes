@@ -16,5 +16,5 @@ yarn.lock                    merge=binary
 #
 *.json                       linguist-language=JSON-with-Comments
 
-websites/api.rushstack.io/docs/pages/** text eol=lf
+websites/api.rushstack.io/docs/pages/** text eol=lf linguist-generated=true
 websites/api.rushstack.io/data/api_nav.json text eol=lf
